@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Advanced Student Feedback System with modern design" />
+  <meta name="theme-color" content="#6366f1" />
+  <title>🎓 Student Feedback Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <h2>Loading Student Feedback Hub...</h2>
+    </div>
+  </div>
+
+  <!-- Theme Toggle -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <h1>Student Feedback Hub</h1>
+      </div>
+      <div class="header-actions">
+        <button id="statsBtn" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Stats
+        </button>
+        <button id="adminToggleBtn" class="btn-admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"></path>
+          </svg>
+          Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h2>Welcome to Our Feedback Hub</h2>
+        <p>Your voice matters! Share your thoughts, suggestions, and experiences to help us improve.</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number" id="totalFeedbacks">0</span>
+            <span class="stat-label">Total Feedbacks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="todayFeedbacks">0</span>
+            <span class="stat-label">Today</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Form Section -->
+    <section id="feedbackFormSection" class="section-card">
+      <div class="section-header">
+        <h2>📝 Share Your Feedback</h2>
+        <p>Help us improve by sharing your valuable insights</p>
+      </div>
+
+      <form id="feedbackForm" class="feedback-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+            </div>
+            <span class="error-message" id="nameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <input type="email" id="email" name="email" placeholder="your.email@example.com" required />
+            </div>
+            <span class="error-message" id="emailError"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your Feedback</label>
+          <div class="textarea-wrapper">
+            <textarea id="message" name="message" placeholder="Share your thoughts, suggestions, or experiences..." rows="5" required></textarea>
+            <div class="textarea-footer">
+              <span class="char-count"><span id="charCount">0</span>/500</span>
+            </div>
+          </div>
+          <span class="error-message" id="messageError"></span>
+        </div>
+
+        <button type="submit" class="btn-primary submit-btn" id="submitBtn">
+          <span class="btn-text">🚀 Submit Feedback</span>
+          <div class="btn-loader" id="submitLoader"></div>
+        </button>
+      </form>
+    </section>
+
+    <!-- Feedback List Section -->
+    <section id="feedbackListSection" class="section-card">
+      <div class="section-header">
+        <h2>💬 Community Feedback</h2>
+        <p>Discover what others are saying</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="feedback-controls">
+        <div class="search-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search feedback..." />
+        </div>
+
+        <div class="filter-controls">
+          <select id="sortSelect" class="sort-select">
+            <option value="date_desc">📅 Newest First</option>
+            <option value="date_asc">📅 Oldest First</option>
+            <option value="name_asc">👤 Name A-Z</option>
+            <option value="name_desc">👤 Name Z-A</option>
+          </select>
+
+          <button id="exportBtn" class="btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7,10 12,15 17,10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export
+          </button>
+        </div>
+      </div>
+
+      <!-- Feedback List -->
+      <div id="feedbackList" class="feedback-list">
+        <div class="loading-state" id="loadingState">
+          <div class="loading-spinner"></div>
+          <p>Loading feedback...</p>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📝</div>
+        <h3>No feedback yet</h3>
+        <p>Be the first to share your thoughts!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Stats Modal -->
+  <div id="statsModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>📊 Feedback Statistics</h3>
+        <button class="modal-close" id="statsModalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="statsContent">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statsTotal">0</span>
+              <span class="stat-label">Total Feedbacks</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statsToday">0</span>
+              <span class="stat-label">Today</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statsUnique">0</span>
+              <span class="stat-label">Unique Users</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statsAvgLength">0</span>
+              <span class="stat-label">Avg. Message Length</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
